@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "WinGo History Analyzer (Read Only)",
+  "version": "1.2.0",
+  "description": "Reads visible WinGo history pages for local statistical/ML analysis. It never places bets or handles account credentials.",
+  "permissions": ["activeTab", "storage"],
+  "host_permissions": [
+    "https://ok3mh8rgit.com/*",
+    "https://www.ok3mh8rgit.com/*",
+    "http://127.0.0.1:8765/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://ok3mh8rgit.com/*",
+        "https://www.ok3mh8rgit.com/*"
+      ],
+      "js": ["history_parser.js", "content.js"],
+      "run_at": "document_idle",
+      "all_frames": false
+    }
+  ]
+}
